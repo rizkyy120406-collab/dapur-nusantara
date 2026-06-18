@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dapur Nusantara 🇮🇩 — Resep Masakan Indonesia</title>
+<meta name="description" content="Kumpulan resep autentik masakan Indonesia dari Sabang sampai Merauke. Temukan, masak, dan bagikan resep nusantara terbaik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --coral-dark: #4A1B0C;
+    --coral-mid: #993C1D;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #04342C;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-dark: #412402;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --green-light: #EAF3DE;
+    --green-dark: #173404;
+    --bg: #FAF9F6;
+    --card: #FFFFFF;
+    --border: rgba(0,0,0,0.1);
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --text-light: #9A9A9A;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-pill: 99px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--coral); cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-right { display: flex; gap: 10px; align-items: center; }
+  .search-box {
+    position: relative; display: flex; align-items: center;
+  }
+  .search-box input {
+    border: 1px solid var(--border);
+    background: #F5F4F0;
+    padding: 8px 12px 8px 36px;
+    border-radius: var(--radius-pill);
+    font-size: 13px; width: 200px;
+    color: var(--text); transition: all .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .search-box input:focus { outline: none; border-color: var(--coral); width: 240px; background: #fff; }
+  .search-box svg { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; }
+  .btn-primary {
+    background: var(--coral); color: #fff;
+    border: none; padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: background .15s, transform .1s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary:hover { background: var(--coral-mid); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #3C3489 0%, #8B3A2C 45%, #BA7517 100%);
+    padding: 64px 24px 56px;
+    text-align: center; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 14px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 500;
+    margin-bottom: 16px; position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 12px; position: relative;
+  }
+  .hero h1 em { font-style: italic; color: #FAC775; }
+  .hero p {
+    font-size: 15px; opacity: 0.85;
+    max-width: 440px; margin: 0 auto 28px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; justify-content: center;
+    position: relative;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong {
+    display: block; font-size: 28px; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-stat span { font-size: 11px; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    overflow-x: auto;
+    display: flex; gap: 8px; align-items: center;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-label { font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; margin-right: 4px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: transparent; font-size: 12px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; color: var(--text-muted);
+    transition: all .15s; font-family: 'Inter', sans-serif;
+  }
+  .chip:hover { border-color: var(--coral); color: var(--coral); }
+  .chip.active { background: var(--coral); border-color: var(--coral); color: #fff; }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+  }
+  .section-header span { font-size: 13px; color: var(--text-muted); font-family: 'Inter', sans-serif; }
+
+  /* ── GRID ── */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .recipe-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .recipe-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .card-thumb {
+    height: 148px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; position: relative;
+  }
+  .card-region-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.5); color: #fff;
+    font-size: 10px; font-weight: 600;
+    padding: 3px 9px; border-radius: var(--radius-pill);
+    backdrop-filter: blur(4px);
+  }
+  .card-user-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--purple); color: #fff;
+    font-size: 9px; font-weight: 600;
+    padding: 3px 8px; border-radius: var(--radius-pill);
+  }
+  .card-body { padding: 14px; }
+  .card-name { font-size: 14px; font-weight: 600; margin-bottom: 5px; line-height: 1.3; }
+  .card-desc {
+    font-size: 12px; color: var(--text-muted); line-height: 1.45;
+    margin-bottom: 10px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-footer { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center;
+    padding: 2px 9px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 600;
+  }
+  .pill-pedas { background: #FAECE7; color: #993C1D; }
+  .pill-manis { background: #FAEEDA; color: #854F0B; }
+  .pill-gurih { background: #E1F5EE; color: #0F6E56; }
+  .pill-segar { background: #E6F1FB; color: #185FA5; }
+  .card-time { font-size: 11px; color: var(--text-light); display: flex; align-items: center; gap: 3px; margin-left: auto; }
+
+  /* ── EMPTY ── */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center; padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state .emo { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── MODAL BASE ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55); z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 20px;
+    animation: fadeIn .15s ease;
+  }
+  .overlay.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--card);
+    border-radius: var(--radius);
+    max-width: 580px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    padding: 28px; position: relative;
+    animation: slideUp .2s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    background: #F5F4F0; border: none;
+    border-radius: var(--radius-sm); width: 32px; height: 32px;
+    cursor: pointer; font-size: 16px; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .modal-close:hover { background: #EDECE8; }
+
+  /* ── DETAIL MODAL ── */
+  .detail-emoji { font-size: 72px; text-align: center; margin-bottom: 14px; line-height: 1; }
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    margin-bottom: 8px; text-align: center;
+  }
+  .detail-badges {
+    display: flex; gap: 7px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .badge {
+    padding: 4px 11px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-region { background: var(--coral-light); color: var(--coral-dark); }
+  .badge-time { background: var(--amber-light); color: var(--amber-dark); }
+  .badge-diff { background: var(--teal-light); color: var(--teal-dark); }
+  .detail-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; text-align: center; line-height: 1.55; }
+  .detail-divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+  .detail-section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--text-light);
+    margin-bottom: 10px; font-family: 'Inter', sans-serif;
+  }
+  .ingr-list {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    margin-bottom: 20px;
+  }
+  .ingr-item {
+    font-size: 12px; padding: 6px 10px;
+    background: #F8F7F3; border-radius: var(--radius-sm);
+    display: flex; align-items: flex-start; gap: 6px; line-height: 1.35;
+  }
+  .ingr-dot { color: var(--coral); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .steps-list { list-style: none; }
+  .step-item { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+  .step-num {
+    min-width: 28px; height: 28px;
+    background: var(--coral); color: #fff;
+    border-radius: 50%; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text { font-size: 13px; line-height: 1.55; padding-top: 4px; }
+  .share-row { display: flex; gap: 8px; margin-top: 20px; }
+  .btn-share {
+    flex: 1; padding: 10px;
+    background: var(--teal-light); color: var(--teal-dark);
+    border: 1px solid var(--teal); border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background .15s; font-family: 'Inter', sans-serif;
+  }
+  .btn-share:hover { background: #9FE1CB; }
+  .btn-print {
+    padding: 10px 16px;
+    background: #F5F4F0; color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    transition: background .15s; font-family: 'Inter', sans-serif;
+  }
+  .btn-print:hover { background: #EDECE8; }
+
+  /* ── ADD MODAL ── */
+  .add-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; margin-bottom: 20px;
+  }
+  .form-group { margin-bottom: 15px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; border: 1px solid var(--border);
+    background: #F8F7F3; padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px; color: var(--text);
+    font-family: 'Inter', sans-serif;
+    transition: border-color .15s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { outline: none; border-color: var(--coral); background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .emoji-btn {
+    font-size: 24px; padding: 5px 8px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    cursor: pointer; background: transparent; transition: all .1s;
+    line-height: 1;
+  }
+  .emoji-btn:hover { border-color: var(--coral); background: var(--coral-light); }
+  .emoji-btn.picked { border-color: var(--coral); background: var(--coral-light); box-shadow: 0 0 0 2px var(--coral-light); }
+  .btn-publish {
+    width: 100%; background: var(--coral); color: #fff;
+    border: none; padding: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    margin-top: 8px; transition: background .15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-publish:hover { background: var(--coral-mid); }
+  .required { color: var(--coral); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #1A1A1A; color: #fff;
+    padding: 11px 22px; border-radius: var(--radius-pill);
+    font-size: 13px; font-weight: 500;
+    z-index: 999; pointer-events: none;
+    opacity: 0; transition: opacity .25s;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A1A1A; color: rgba(255,255,255,0.6);
+    text-align: center; padding: 24px;
+    font-size: 12px; line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 0 14px; }
+    .search-box { display: none; }
+    .hero { padding: 44px 16px 36px; }
+    .hero-stats { gap: 20px; }
+    main { padding: 24px 14px 48px; }
+    .modal { padding: 20px; }
+    .ingr-list { grid-template-columns: 1fr; }
+    .form-row-2 { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    nav, .filter-bar, .share-row, .modal-close, footer { display: none !important; }
+    .overlay { position: static; background: none; }
+    .modal { box-shadow: none; max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="resetFilters()">🍛 <span>Dapur</span>Nusantara</a>
+  <div class="nav-right">
+    <div class="search-box">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari resep atau daerah..." oninput="applyFilters()">
+    </div>
+    <button class="btn-primary" onclick="openAddModal()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Tambah Resep
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🇮🇩 Dari Sabang sampai Merauke</div>
+  <h1>Dapur <em>Nusantara</em></h1>
+  <p>Ribuan resep autentik masakan Indonesia. Temukan, masak, dan bagikan kelezatan nusantaramu.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong id="statRecipes">24</strong><span>Resep</span></div>
+    <div class="hero-stat"><strong>34</strong><span>Provinsi</span></div>
+    <div class="hero-stat"><strong id="statUsers">0</strong><span>Kontributor</span></div>
+  </div>
+</section>
+
+<div class="filter-bar" id="filterBar">
+  <span class="filter-label">Wilayah:</span>
+</div>
+
+<main>
+  <div class="section-header">
+    <h2 id="sectionTitle">Semua Resep</h2>
+    <span id="sectionCount"></span>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+</main>
+
+<footer>
+  <strong>🍛 Dapur Nusantara</strong> — Warisan kuliner Indonesia untuk dunia<br>
+  Dibuat dengan ❤️ untuk mencintai masakan Nusantara
+</footer>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="detailOverlay" onclick="closeIfBg(event,'detailOverlay')">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitleEl">
+    <button class="modal-close" onclick="closeOverlay('detailOverlay')" aria-label="Tutup">✕</button>
+    <div class="detail-emoji" id="dEmoji"></div>
+    <h2 class="detail-title" id="detailTitleEl"></h2>
+    <div class="detail-badges" id="dBadges"></div>
+    <p class="detail-desc" id="dDesc"></p>
+    <hr class="detail-divider">
+    <div class="detail-section-label">Bahan-bahan</div>
+    <div class="ingr-list" id="dIngr"></div>
+    <hr class="detail-divider">
+    <div class="detail-section-label">Langkah Memasak</div>
+    <ol class="steps-list" id="dSteps"></ol>
+    <div class="share-row">
+      <button class="btn-share" onclick="shareCurrentRecipe()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49"/></svg>
+        Bagikan Resep
+      </button>
+      <button class="btn-print" onclick="window.print()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Cetak
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MODAL -->
+<div class="overlay" id="addOverlay" onclick="closeIfBg(event,'addOverlay')">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeOverlay('addOverlay')" aria-label="Tutup">✕</button>
+    <h2 class="add-title">✍️ Tambah Resep Baru</h2>
+
+    <div class="form-group">
+      <label>Nama Resep <span class="required">*</span></label>
+      <input type="text" id="fName" placeholder="cth: Soto Banjar Khas Kalimantan">
+    </div>
+
+    <div class="form-group">
+      <label>Pilih Ikon Makanan</label>
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Asal Daerah <span class="required">*</span></label>
+      <select id="fRegion">
+        <option value="">— Pilih provinsi —</option>
+        <option>Aceh</option><option>Sumatera Utara</option><option>Sumatera Barat</option>
+        <option>Riau</option><option>Kepulauan Riau</option><option>Jambi</option>
+        <option>Sumatera Selatan</option><option>Bangka Belitung</option>
+        <option>Bengkulu</option><option>Lampung</option>
+        <option>DKI Jakarta</option><option>Jawa Barat</option><option>Banten</option>
+        <option>Jawa Tengah</option><option>DI Yogyakarta</option><option>Jawa Timur</option>
+        <option>Bali</option><option>NTB</option><option>NTT</option>
+        <option>Kalimantan Barat</option><option>Kalimantan Tengah</option>
+        <option>Kalimantan Selatan</option><option>Kalimantan Timur</option><option>Kalimantan Utara</option>
+        <option>Sulawesi Utara</option><option>Gorontalo</option><option>Sulawesi Tengah</option>
+        <option>Sulawesi Barat</option><option>Sulawesi Selatan</option><option>Sulawesi Tenggara</option>
+        <option>Maluku</option><option>Maluku Utara</option>
+        <option>Papua Barat</option><option>Papua</option>
+      </select>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label>Waktu Memasak</label>
+        <input type="text" id="fTime" placeholder="cth: 45 menit">
+      </div>
+      <div class="form-group">
+        <label>Tingkat Kesulitan</label>
+        <select id="fDiff">
+          <option value="Mudah">😊 Mudah</option>
+          <option value="Sedang">😐 Sedang</option>
+          <option value="Sulit">😤 Sulit</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label>Rasa Dominan</label>
+        <select id="fTag">
+          <option value="gurih">🫙 Gurih</option>
+          <option value="pedas">🌶️ Pedas</option>
+          <option value="manis">🍯 Manis</option>
+          <option value="segar">🍃 Segar</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Porsi</label>
+        <input type="text" id="fPortion" placeholder="cth: 4 porsi">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Deskripsi Singkat <span class="required">*</span></label>
+      <textarea id="fDesc" placeholder="Ceritakan keunikan dan cita rasa masakan ini..." rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Bahan-bahan (pisahkan dengan koma) <span class="required">*</span></label>
+      <textarea id="fIngr" placeholder="500g daging sapi, 2 lembar daun salam, 1 batang sereh, garam secukupnya" rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Langkah Memasak (satu langkah per baris) <span class="required">*</span></label>
+      <textarea id="fSteps" placeholder="Haluskan semua bumbu&#10;Tumis bumbu hingga harum&#10;Masukkan bahan utama dan masak hingga matang" rows="5"></textarea>
+    </div>
+
+    <button class="btn-publish" onclick="submitRecipe()">🍽️ Publikasikan Resep</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const EMOJIS = ['🍜','🍲','🥘','🍛','🥗','🍱','🥩','🍗','🥚','🌶️','🥥','🍤','🥜','🌿','🍠','🫙','🍢','🥞','🍳','🫕'];
+let pickedEmoji = '🍜';
+
+const FILTER_REGIONS = [
+  { label: 'Semua', key: 'semua' },
+  { label: '🌴 Sumatera', key: 'sumatera', provinces: ['Aceh','Sumatera Utara','Sumatera Barat','Riau','Kepulauan Riau','Jambi','Sumatera Selatan','Bangka Belitung','Bengkulu','Lampung'] },
+  { label: '☕ Jawa', key: 'jawa', provinces: ['DKI Jakarta','Jawa Barat','Banten','Jawa Tengah','DI Yogyakarta','Jawa Timur'] },
+  { label: '🌺 Bali & Nusa Tenggara', key: 'balinusa', provinces: ['Bali','NTB','NTT'] },
+  { label: '🌲 Kalimantan', key: 'kalimantan', provinces: ['Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara'] },
+  { label: '🌊 Sulawesi', key: 'sulawesi', provinces: ['Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara'] },
+  { label: '🏝️ Maluku & Papua', key: 'timur', provinces: ['Maluku','Maluku Utara','Papua Barat','Papua'] },
+];
+
+const BASE_RECIPES = [
+  {id:1,name:'Rendang Padang',emoji:'🥘',region:'Sumatera Barat',time:'3 jam',diff:'Sulit',tag:'pedas',portion:'6 porsi',desc:'Rendang adalah masakan daging berbumbu kaya rempah yang dimasak lama hingga kering. Dinobatkan sebagai salah satu masakan terenak di dunia oleh CNN Travel.',ingr:['1 kg daging sapi','400 ml santan kental','8 buah cabai merah','6 siung bawang merah','4 siung bawang putih','2 batang sereh','3 cm lengkuas','2 lembar daun jeruk','2 lembar daun salam','1 sdt garam','1 sdt gula merah','Minyak goreng secukupnya'],steps:['Haluskan semua bumbu: cabai merah, bawang merah, bawang putih, lengkuas, dan jahe.','Panaskan minyak, tumis bumbu halus bersama sereh hingga harum dan matang, sekitar 15 menit.','Masukkan daging sapi yang sudah dipotong dadu, aduk rata dengan bumbu.','Tuang santan kental ke dalam wajan, tambahkan daun jeruk dan daun salam.','Masak dengan api sedang sambil sesekali diaduk hingga santan mulai mengering.','Kecilkan api, terus masak sambil diaduk agar tidak gosong. Proses ini memakan waktu sekitar 2,5-3 jam.','Rendang matang saat warna daging sudah coklat kehitaman dan berminyak. Koreksi rasa dan sajikan.']},
+  {id:2,name:'Soto Betawi',emoji:'🍜',region:'DKI Jakarta',time:'90 menit',diff:'Sedang',tag:'gurih',portion:'4 porsi',desc:'Soto khas Betawi dengan kuah santan yang kaya dan gurih, berisi daging sapi, tomat segar, dan emping melinjo. Sarapan favorit warga ibu kota.',ingr:['500g daging sapi','200ml santan kental','3 buah kentang','2 buah tomat','500ml susu cair','5 siung bawang merah','3 siung bawang putih','2 cm jahe','1 batang sereh','Daun bawang secukupnya','Emping melinjo','Jeruk limau'],steps:['Rebus daging sapi bersama jahe dan sereh hingga empuk, sekitar 45 menit. Angkat dan potong-potong. Simpan kaldunya.','Haluskan bumbu: bawang merah, bawang putih, kemiri, kunyit.','Tumis bumbu halus hingga harum dan matang, masukkan ke dalam kaldu daging.','Tambahkan santan dan susu cair ke dalam kaldu, aduk perlahan agar tidak pecah.','Masukkan kentang yang sudah dipotong, masak hingga matang.','Koreksi rasa dengan garam dan merica. Sajikan dengan irisan tomat, daun bawang, emping, dan perasan jeruk limau.']},
+  {id:3,name:'Gudeg Jogja',emoji:'🥗',region:'DI Yogyakarta',time:'5 jam',diff:'Sulit',tag:'manis',portion:'6 porsi',desc:'Masakan ikonik Yogyakarta dari nangka muda yang dimasak sangat lama dengan gula merah Jawa dan santan. Cita rasa manis gurih yang khas.',ingr:['1 kg nangka muda','500g daging ayam','300ml santan kental','200g gula merah Jawa','10 siung bawang merah','5 siung bawang putih','3 lembar daun salam','2 batang sereh','3 lembar daun jati (opsional)','Telur pindang','Krecek'],steps:['Potong nangka muda, rebus 30 menit untuk mengurangi getah, tiriskan.','Haluskan bumbu: bawang merah, bawang putih, ketumbar, kemiri, jahe.','Susun nangka dalam wajan atau pot besar, tambahkan daging ayam dan telur.','Larutkan gula merah dalam santan, tuang ke dalam wajan bersama bumbu halus, daun salam, dan sereh.','Tambahkan air hingga semua bahan terendam. Masak dengan api kecil.','Masak 4-5 jam hingga kuah menyusut dan semua bahan meresap. Sajikan dengan nasi dan sambal goreng krecek.']},
+  {id:4,name:'Pempek Palembang',emoji:'🍤',region:'Sumatera Selatan',time:'60 menit',diff:'Sedang',tag:'segar',portion:'8 porsi',desc:'Camilan ikan legendaris dari Palembang yang disajikan dengan kuah cuko pedas manis asam. Digemari seluruh Indonesia.',ingr:['500g ikan tenggiri giling','300g tepung sagu','2 putih telur','1 sdt garam','Air es secukupnya','200ml cuka masak','150g gula merah','10 cabai rawit','3 siung bawang putih','Garam secukupnya'],steps:['Haluskan daging ikan tenggiri, pastikan tidak ada tulang.','Campurkan ikan dengan tepung sagu, putih telur, garam. Uleni sambil ditambah air es sedikit-sedikit hingga kalis.','Bentuk adonan menjadi pempek kapal selam (isi telur), lenjer, atau bulat adaan.','Rebus pempek dalam air mendidih yang diberi garam hingga mengapung dan matang, sekitar 15 menit. Tiriskan.','Goreng pempek dalam minyak panas hingga permukaan kekuningan dan renyah.','Buat cuko: rebus cuka, air, gula merah, cabai rawit halus, dan bawang putih. Koreksi rasa. Sajikan pempek panas dengan cuko.']},
+  {id:5,name:'Ayam Betutu Bali',emoji:'🍗',region:'Bali',time:'8 jam',diff:'Sulit',tag:'pedas',portion:'4 porsi',desc:'Ayam utuh yang dibalut bumbu base genep khas Bali yang sangat lengkap, dibungkus daun pisang lalu dipanggang perlahan. Sajian upacara yang kini mendunia.',ingr:['1 ekor ayam kampung utuh','20 cabai merah keriting','10 siung bawang merah','8 siung bawang putih','4 cm kunyit','3 cm jahe','3 cm kencur','2 batang sereh','5 lembar daun jeruk','2 lembar daun salam','Daun pisang untuk membungkus','Minyak kelapa'],steps:['Haluskan semua bumbu base genep: cabai, bawang merah, bawang putih, kunyit, jahe, kencur, sereh.','Tumis bumbu halus dengan minyak kelapa hingga matang dan harum, sekitar 20 menit.','Bersihkan ayam, olesi seluruh permukaan luar dan rongga dalam dengan bumbu yang sudah ditumis.','Isi rongga ayam dengan sisa bumbu dan daun-daun aromatik.','Bungkus ayam rapat-rapat dengan beberapa lapis daun pisang, ikat dengan tali.','Panggang dalam oven 150°C selama 6-8 jam (atau kukus 4 jam). Buka bungkus, panggang 15 menit hingga kecoklatan. Sajikan panas.']},
+  {id:6,name:'Coto Makassar',emoji:'🍲',region:'Sulawesi Selatan',time:'2 jam',diff:'Sedang',tag:'gurih',portion:'4 porsi',desc:'Sup jeroan dan daging sapi khas Makassar yang kaya rempah, disajikan dalam mangkuk kecil dengan ketupat. Sarapan ikonik dari kota Angin Mamiri.',ingr:['300g jeroan sapi (paru, jantung, usus)','300g daging sapi','10 siung bawang merah','5 siung bawang putih','3 cm jahe','2 batang sereh','100g kacang tanah sangrai','Ketupat','Daun bawang','Bawang goreng','Sambal tauco'],steps:['Rebus jeroan dan daging sapi terpisah hingga empuk, potong-potong kecil.','Haluskan bumbu: bawang merah, bawang putih, jahe, ketumbar, jintan.','Tumis bumbu halus bersama sereh hingga harum. Masukkan ke dalam kaldu rebusan jeroan.','Masukkan semua daging dan jeroan ke dalam kuah.','Tambahkan kacang tanah sangrai yang dihaluskan kasar, aduk rata.','Koreksi rasa. Sajikan dalam mangkuk dengan ketupat, daun bawang, bawang goreng, dan sambal tauco.']},
+  {id:7,name:'Papeda Papua',emoji:'🫙',region:'Papua',time:'30 menit',diff:'Mudah',tag:'gurih',portion:'4 porsi',desc:'Makanan pokok masyarakat Papua berupa bubur sagu kental yang lengket, disajikan dengan ikan kuah kuning berbumbu kunyit segar.',ingr:['500g tepung sagu','Air mendidih secukupnya','500g ikan tongkol segar','5 siung bawang merah','3 siung bawang putih','3 cm kunyit','2 buah cabai merah','2 lembar daun kemangi','Jeruk nipis','Garam'],steps:['Larutkan tepung sagu dalam air dingin secukupnya, saring untuk menghilangkan gumpalan.','Panaskan air hingga mendidih, tuang ke dalam larutan sagu sambil diaduk cepat dan kuat hingga mengental, bening, dan elastis.','Buat kuah ikan kuning: haluskan bawang merah, bawang putih, dan kunyit.','Tumis bumbu halus, masukkan cabai. Tambahkan air dan ikan tongkol yang sudah dipotong.','Masak ikan hingga matang. Koreksi rasa dengan garam dan perasan jeruk nipis.','Sajikan papeda di mangkuk besar, siram dengan kuah ikan kuning. Tambahkan daun kemangi di atas.']},
+  {id:8,name:'Bakso Malang',emoji:'🍜',region:'Jawa Timur',time:'90 menit',diff:'Sedang',tag:'gurih',portion:'5 porsi',desc:'Bakso khas Malang yang tersedia lengkap dengan tahu, pangsit goreng, siomay, dan kuah kaldu sapi bening yang gurih. Jajanan terpopuler di Jawa Timur.',ingr:['500g daging sapi giling','100g tepung tapioka','3 putih telur','5 siung bawang putih','1 sdt garam','1 sdt merica halus','Tulang sapi 500g','Tahu pong','Pangsit goreng','Mie kuning','Bawang goreng'],steps:['Haluskan bawang putih, campurkan ke dalam daging sapi giling.','Tambahkan tepung tapioka, putih telur, garam, dan merica. Uleni hingga adonan kalis.','Bentuk adonan menjadi bulatan bakso menggunakan tangan, langsung masukkan ke air panas.','Rebus bakso hingga mengapung tanda sudah matang, tiriskan.','Buat kaldu: rebus tulang sapi selama 2 jam, saring, bumbui dengan bawang putih goreng dan garam.','Sajikan bakso dengan mie kuning, tahu, pangsit goreng, dan siram kuah kaldu panas. Taburi bawang goreng.']},
+  {id:9,name:'Nasi Liwet Solo',emoji:'🍱',region:'Jawa Tengah',time:'45 menit',diff:'Mudah',tag:'gurih',portion:'4 porsi',desc:'Nasi yang dimasak langsung dengan santan dan rempah, disajikan lengkap dengan opor ayam, telur, dan sambal goreng. Kuliner legendaris kota Solo.',ingr:['2 cup beras','350ml santan encer','3 lembar daun salam','2 batang sereh','1 sdt garam','Ayam kampung 1/2 ekor','3 butir telur rebus','Tempe 200g','Sambal goreng'],steps:['Cuci beras, masukkan ke panci atau rice cooker.','Ganti air dengan santan, tambahkan daun salam, sereh, dan garam. Masak seperti memasak nasi biasa.','Ungkep ayam: rebus ayam dengan bumbu kunyit, bawang merah putih, kemiri, dan ketumbar.','Goreng ayam ungkep hingga permukaan kekuningan dan harum.','Goreng tempe, rebus telur hingga matang.','Sajikan nasi liwet dengan ayam, telur, tempe, dan sambal goreng. Makan bersama-sama secara tradisional.']},
+  {id:10,name:'Mie Aceh',emoji:'🍜',region:'Aceh',time:'30 menit',diff:'Mudah',tag:'pedas',portion:'2 porsi',desc:'Mie kuning tebal bertekstur kenyal yang dimasak dengan bumbu kari dan rempah khas Aceh. Ada versi goreng, kuah, dan tumis.',ingr:['300g mie kuning tebal','200g udang segar','150g daging kambing','10 cabai merah','8 siung bawang merah','5 siung bawang putih','2 cm kunyit','2 sdt bubuk kari','2 buah tomat','Kerupuk dan acar mentimun'],steps:['Rebus mie kuning hingga matang, tiriskan. Bilas dengan air dingin.','Haluskan bumbu: cabai, bawang merah, bawang putih, kunyit.','Panaskan minyak, tumis bumbu halus hingga harum. Tambahkan bubuk kari.','Masukkan daging kambing, masak 5 menit. Tambahkan udang, masak hingga berubah warna.','Masukkan tomat, aduk sebentar. Untuk versi goreng: masukkan mie dan aduk cepat dengan api besar. Untuk versi kuah: tambahkan air kaldu.','Koreksi rasa, sajikan panas dengan kerupuk, acar mentimun, dan jeruk nipis.']},
+  {id:11,name:'Rawon Surabaya',emoji:'🍲',region:'Jawa Timur',time:'2 jam',diff:'Sedang',tag:'gurih',portion:'4 porsi',desc:'Sup daging sapi hitam legam dari kluwek yang ikonik. Cita rasa unik, kaya rempah, dan menjadi kebanggaan kuliner Surabaya.',ingr:['500g daging sapi sengkel','5 biji kluwek tua','8 siung bawang merah','5 siung bawang putih','3 cm laos','2 batang sereh','3 lembar daun jeruk','2 lembar daun salam','Toge pendek','Telur asin','Bawang goreng'],steps:['Ambil isi kluwek, cuci bersih. Haluskan bersama bawang merah, bawang putih, dan laos.','Tumis bumbu halus hingga harum dan matang, sekitar 15 menit.','Rebus daging sapi dalam air bersih hingga setengah empuk.','Masukkan bumbu tumis ke dalam kaldu daging, tambahkan sereh, daun jeruk, dan daun salam.','Masak hingga daging benar-benar empuk dan kuah berwarna hitam pekat dari kluwek, sekitar 1 jam.','Koreksi rasa. Sajikan dengan toge, telur asin belah, bawang goreng, sambal, dan kerupuk udang.']},
+  {id:12,name:'Nasi Goreng Spesial',emoji:'🍱',region:'DKI Jakarta',time:'15 menit',diff:'Mudah',tag:'pedas',portion:'2 porsi',desc:'Nasi goreng versi istimewa dengan telur mata sapi, udang, ayam suwir, dan bumbu kecap yang harum. Makanan nasional Indonesia yang dicinta dunia.',ingr:['2 porsi nasi putih dingin','2 butir telur ayam','100g udang kupas','100g ayam suwir','5 siung bawang merah','3 siung bawang putih','3 cabai rawit','3 sdm kecap manis','1 sdt garam','Daun bawang'],steps:['Tumis bawang merah, bawang putih, dan cabai rawit cincang hingga harum.','Masukkan udang dan ayam suwir, masak hingga matang.','Geser ke pinggir wajan, pecahkan telur dan buat telur orak-arik atau mata sapi terpisah.','Masukkan nasi putih dingin, aduk rata dengan semua bahan.','Tambahkan kecap manis dan garam, aduk terus dengan api besar agar nasi tidak basah.','Masukkan daun bawang cincang, aduk cepat. Sajikan dengan kerupuk, acar, dan sambal terasi.']},
+  {id:13,name:'Soto Banjar',emoji:'🍜',region:'Kalimantan Selatan',time:'75 menit',diff:'Sedang',tag:'gurih',portion:'4 porsi',desc:'Soto ayam khas Banjarmasin dengan kuah bening aromatik dari rempah-rempah pilihan, disajikan dengan ketupat dan perkedel.',ingr:['1 ekor ayam kampung','5 siung bawang putih','3 buah kapulaga','2 batang sereh','1 buah pekak','Kayu manis 3 cm','Cengkih 3 butir','Ketupat','Perkedel kentang','Soun','Bawang goreng'],steps:['Rebus ayam utuh dengan semua rempah-rempah (kapulaga, sereh, pekak, kayu manis, cengkih) hingga matang dan empuk.','Angkat ayam, suwir-suwir dagingnya. Saring kaldu.','Haluskan bawang putih, goreng sebentar, masukkan ke dalam kaldu.','Koreksi rasa kaldu dengan garam dan merica. Didihkan kembali.','Buat perkedel kentang: haluskan kentang rebus, campur dengan telur dan bumbu. Bentuk bulat dan goreng.','Sajikan soto dengan suwiran ayam, ketupat, soun, perkedel, dan bawang goreng.']},
+  {id:14,name:'Tinutuan Manado',emoji:'🥘',region:'Sulawesi Utara',time:'45 menit',diff:'Mudah',tag:'segar',portion:'4 porsi',desc:'Bubur Manado yang segar dan penuh sayuran. Sarapan sehat khas Sulawesi Utara yang kaya warna dan gizi.',ingr:['1 cup beras','100g labu kuning','100g singkong','Jagung 1 tongkol','Daun bayam seikat','Daun kangkung seikat','Kemangi seikat','3 batang sereh','3 lembar daun jeruk','Ikan asin cakalang','Sambal dabu-dabu'],steps:['Masak beras dengan banyak air, tambahkan sereh dan daun jeruk.','Masukkan singkong dan labu kuning yang sudah dipotong dadu, masak hingga lunak.','Tambahkan jagung serut, aduk rata.','Masukkan sayuran daun: bayam, kangkung, kemangi. Masak sebentar saja agar tidak layu.','Koreksi rasa dengan garam. Bubur siap jika teksturnya lembut dan sayuran masih berwarna segar.','Sajikan tinutuan dengan ikan cakalang suwir dan sambal dabu-dabu pedas segar.']},
+  {id:15,name:'Rujak Cingur',emoji:'🥗',region:'Jawa Timur',time:'60 menit',diff:'Sedang',tag:'segar',portion:'4 porsi',desc:'Rujak khas Surabaya yang unik karena memadukan irisan cingur (hidung sapi) dengan buah-buahan segar dan bumbu petis yang khas.',ingr:['200g cingur sapi','2 buah bengkuang','1 buah mangga muda','1 buah nanas','100g tahu goreng','100g tempe goreng','Kangkung rebus','Tauge','Petis udang 3 sdm','Kacang tanah goreng'],steps:['Rebus cingur sapi hingga sangat empuk, sekitar 2 jam. Potong-potong kecil.','Goreng tahu dan tempe, tiriskan.','Haluskan bumbu rujak: kacang tanah goreng, cabai, gula merah, petis udang, asam jawa.','Encerkan bumbu dengan sedikit air matang hingga konsistensi pas, koreksi rasa.','Potong semua buah-buahan: bengkuang, mangga muda, nanas.','Campur semua bahan dalam mangkuk besar, siram bumbu kacang petis. Aduk merata dan sajikan.']},
+  {id:16,name:'Ayam Taliwang',emoji:'🍗',region:'NTB',time:'90 menit',diff:'Sedang',tag:'pedas',portion:'3 porsi',desc:'Ayam bakar khas Lombok yang terkenal sangat pedas dan harum. Dibakar dengan bumbu merah yang menggoyang lidah.',ingr:['1 ekor ayam kampung','15 cabai rawit merah','8 siung bawang merah','5 siung bawang putih','3 cm kencur','2 cm terasi','2 cm lengkuas','Gula merah','Garam','Minyak kelapa'],steps:['Belah ayam jadi dua (spatchcock), pipihkan agar mudah dibakar rata.','Haluskan semua bumbu: cabai, bawang merah putih, kencur, terasi, lengkuas.','Tumis bumbu hingga matang dan harum. Koreksi rasa dengan gula merah dan garam.','Balur ayam dengan bumbu, diamkan 30 menit agar meresap.','Bakar ayam di atas bara arang sambil sesekali dioles dengan sisa bumbu.','Bakar kedua sisi hingga matang dan sedikit gosong. Sajikan dengan plecing kangkung dan nasi.']},
+];
+
+let userRecipes = [];
+try { userRecipes = JSON.parse(localStorage.getItem('dnRecipes') || '[]'); } catch(e) { userRecipes = []; }
+
+let activeFilter = 'semua';
+let searchQuery = '';
+let currentRecipe = null;
+
+function getAllRecipes() { return [...BASE_RECIPES, ...userRecipes]; }
+
+function renderFilters() {
+  const bar = document.getElementById('filterBar');
+  const inner = FILTER_REGIONS.map(f =>
+    `<button class="chip ${activeFilter === f.key ? 'active' : ''}" onclick="setFilter('${f.key}')">${f.label}</button>`
+  ).join('');
+  bar.innerHTML = `<span class="filter-label">Wilayah:</span>${inner}`;
+}
+
+function setFilter(key) {
+  activeFilter = key;
+  renderFilters();
+  renderGrid();
+}
+
+function resetFilters() {
+  activeFilter = 'semua';
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  renderFilters();
+  renderGrid();
+}
+
+function applyFilters() {
+  searchQuery = document.getElementById('searchInput').value.toLowerCase();
+  renderGrid();
+}
+
+function matchesFilter(recipe) {
+  if (activeFilter === 'semua') return true;
+  const f = FILTER_REGIONS.find(r => r.key === activeFilter);
+  return f && f.provinces && f.provinces.includes(recipe.region);
+}
+
+function getBg(tag) {
+  return { pedas:'#FAECE7', manis:'#FAEEDA', gurih:'#E1F5EE', segar:'#E6F1FB' }[tag] || '#F1EFE8';
+}
+
+function renderGrid() {
+  const all = getAllRecipes();
+  const filtered = all.filter(r => {
+    if (!matchesFilter(r)) return false;
+    if (!searchQuery) return true;
+    return r.name.toLowerCase().includes(searchQuery) || r.region.toLowerCase().includes(searchQuery) || r.desc.toLowerCase().includes(searchQuery);
+  });
+
+  document.getElementById('statRecipes').textContent = all.length;
+  const contributors = new Set(userRecipes.map((_, i) => 'user' + Math.floor(i / 3))).size;
+  document.getElementById('statUsers').textContent = userRecipes.length;
+
+  const title = document.getElementById('sectionTitle');
+  const fLabel = FILTER_REGIONS.find(f => f.key === activeFilter);
+  title.textContent = fLabel && activeFilter !== 'semua' ? fLabel.label : 'Semua Resep';
+  document.getElementById('sectionCount').textContent = `${filtered.length} resep ditemukan`;
+
+  const grid = document.getElementById('recipeGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="emo">🍳</div><p>Tidak ada resep yang cocok.<br>Coba kata kunci lain atau <strong>jadilah yang pertama menambahkan!</strong></p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(r => `
+    <article class="recipe-card" onclick="openDetail(${r.id})" role="button" tabindex="0" aria-label="${r.name} dari ${r.region}">
+      <div class="card-thumb" style="background:${getBg(r.tag)}">
+        <span role="img" aria-label="${r.name}">${r.emoji}</span>
+        <div class="card-region-badge">${r.region}</div>
+        ${r.user ? '<div class="card-user-badge">Kontribusi</div>' : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-name">${r.name}</div>
+        <div class="card-desc">${r.desc}</div>
+        <div class="card-footer">
+          <span class="pill pill-${r.tag}">${r.tag}</span>
+          <span class="pill" style="background:#F1EFE8;color:#5F5E5A">${r.diff}</span>
+          <span class="card-time">
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            ${r.time}
+          </span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') card.click(); });
+  });
+}
+
+function openDetail(id) {
+  const all = getAllRecipes();
+  const r = all.find(x => x.id === id);
+  if (!r) return;
+  currentRecipe = r;
+  document.getElementById('dEmoji').textContent = r.emoji;
+  document.getElementById('detailTitleEl').textContent = r.name;
+  document.getElementById('dDesc').textContent = r.desc;
+  document.getElementById('dBadges').innerHTML = `
+    <span class="badge badge-region">📍 ${r.region}</span>
+    <span class="badge badge-time">⏱ ${r.time}</span>
+    <span class="badge badge-diff">${r.diff}</span>
+    ${r.portion ? `<span class="badge" style="background:#EAF3DE;color:#27500A">🍽 ${r.portion}</span>` : ''}
+  `;
+  document.getElementById('dIngr').innerHTML = r.ingr.map(i =>
+    `<div class="ingr-item"><span class="ingr-dot">•</span>${i}</div>`
+  ).join('');
+  document.getElementById('dSteps').innerHTML = r.steps.map((s, i) =>
+    `<li class="step-item"><div class="step-num">${i + 1}</div><div class="step-text">${s}</div></li>`
+  ).join('');
+  openOverlay('detailOverlay');
+}
+
+function shareCurrentRecipe() {
+  if (!currentRecipe) return;
+  const text = `🍛 Resep ${currentRecipe.name} dari ${currentRecipe.region} — Dapur Nusantara 🇮🇩\n${location.href}`;
+  if (navigator.share) {
+    navigator.share({ title: `Resep ${currentRecipe.name}`, text, url: location.href });
+  } else {
+    navigator.clipboard.writeText(text).then(() => showToast('✅ Link berhasil disalin ke clipboard!'));
+  }
+}
+
+function openAddModal() {
+  const eg = document.getElementById('emojiGrid');
+  eg.innerHTML = EMOJIS.map(e =>
+    `<button class="emoji-btn ${e === pickedEmoji ? 'picked' : ''}" onclick="pickEmoji('${e}')">${e}</button>`
+  ).join('');
+  openOverlay('addOverlay');
+}
+
+function pickEmoji(e) {
+  pickedEmoji = e;
+  document.querySelectorAll('.emoji-btn').forEach(b => b.classList.toggle('picked', b.textContent === e));
+}
+
+function submitRecipe() {
+  const name = document.getElementById('fName').value.trim();
+  const region = document.getElementById('fRegion').value;
+  const desc = document.getElementById('fDesc').value.trim();
+  const ingrRaw = document.getElementById('fIngr').value.trim();
+  const stepsRaw = document.getElementById('fSteps').value.trim();
+  if (!name || !region || !desc || !ingrRaw || !stepsRaw) {
+    showToast('⚠️ Lengkapi semua field yang wajib diisi!');
+    return;
+  }
+  const recipe = {
+    id: Date.now(),
+    name, emoji: pickedEmoji, region,
+    time: document.getElementById('fTime').value.trim() || '30 menit',
+    diff: document.getElementById('fDiff').value,
+    tag: document.getElementById('fTag').value,
+    portion: document.getElementById('fPortion').value.trim() || '4 porsi',
+    desc,
+    ingr: ingrRaw.split(',').map(s => s.trim()).filter(Boolean),
+    steps: stepsRaw.split('\n').map(s => s.trim()).filter(Boolean),
+    user: true,
+  };
+  userRecipes.push(recipe);
+  try { localStorage.setItem('dnRecipes', JSON.stringify(userRecipes)); } catch(e) {}
+  closeOverlay('addOverlay');
+  ['fName','fTime','fPortion','fDesc','fIngr','fSteps'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('fRegion').value = '';
+  renderGrid();
+  showToast('🎉 Resep berhasil dipublikasikan!');
+}
+
+function openOverlay(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeOverlay(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+function closeIfBg(e, id) { if (e.target === document.getElementById(id)) closeOverlay(id); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+renderFilters();
+renderGrid();
+</script>
+</body>
+</html>
